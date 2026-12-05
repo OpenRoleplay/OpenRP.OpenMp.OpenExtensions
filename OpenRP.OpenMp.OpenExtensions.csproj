@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <RootNamespace>OpenRP.OpenMp.OpenExtensions</RootNamespace>
+        <AssemblyName>OpenRP.OpenMp.OpenExtensions</AssemblyName>
+    </PropertyGroup>
+
+    <PropertyGroup Label="Package">
+        <PackageId>OpenRP.OpenMp.OpenExtensions</PackageId>
+        <Title>Open Extensions for SampSharp 1.x (open.mp x64)</Title>
+        <Description>SampSharp 1.x bindings for the Open Extensions open.mp component: screen effects, sky and extra weathers, HUD, water, player abilities, custom vehicles and weapons, content downloads and Discord Rich Presence.</Description>
+        <Authors>Koert Lichtendonk</Authors>
+        <Company>Koert Lichtendonk</Company>
+        <PackageIcon>OpenRoleplay.png</PackageIcon>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageTags>SampSharp open.mp openext</PackageTags>
+        <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+        <PackageProjectUrl>https://open-roleplay.com/</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/OpenRoleplay/OpenRP.OpenMp.OpenExtensions</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="OpenRoleplay.png" Pack="True" PackagePath="\" />
+        <None Include="README.md" Pack="True" PackagePath="\" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="SampSharp.OpenMp.Core" Version="1.0.0-prerelease2" />
+        <PackageReference Include="SampSharp.OpenMp.Entities" Version="1.0.0-prerelease2" />
+    </ItemGroup>
+
+</Project>
