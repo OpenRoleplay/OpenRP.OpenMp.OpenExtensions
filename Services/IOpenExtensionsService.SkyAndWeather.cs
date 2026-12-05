@@ -1,3 +1,4 @@
+using System.Numerics;
 using SampSharp.Entities.SAMP;
 
 namespace OpenRP.OpenMp.OpenExtensions;
@@ -15,6 +16,18 @@ public partial interface IOpenExtensionsService
 
     /// <summary>True when the sky feature is on for the player.</summary>
     bool IsPlayerSkyFeatureOn(Player player, SkyFeature feature);
+
+    /// <summary>
+    /// Creates a no-grass zone: a sphere where players' games grow no plants, for example under a platform built
+    /// from objects. With <paramref name="procObjects"/> GTA's random rocks and bushes go too. For everyone, also
+    /// players who join later. Returns the zone id (0 to 1023), or <c>null</c> when all are in use or the radius
+    /// isn't 0.1 to 1000 metres. Plants grow per ground triangle, so a big triangle that only partly reaches into
+    /// the zone loses all of its plants.
+    /// </summary>
+    int? CreateNoGrassZone(Vector3 position, float radius, bool procObjects = true);
+
+    /// <summary>Removes a no-grass zone; the grass grows back.</summary>
+    bool DestroyNoGrassZone(int zoneId);
 
     /// <summary>
     /// Creates an extra weather, a copy of weather 0 until values are set. Returns its id (0 to 31), or <c>null</c>

@@ -94,6 +94,7 @@ Events are raised on the main thread. An event of a player SampSharp doesn't kno
 | Plugin | `IsAvailable`, `HasPlayerPlugin` |
 | Screen effects | `SetPlayerScreenOverlay`, `IsPlayerScreenOverlayOn`, `SetPlayerNightVision`, `SetPlayerInfraRed`, `SetPlayerCctv`, `SetPlayerFogOverlay`, `SetPlayerVideoCameraOverlay`, `SetPlayerDarknessFilter`, `SetPlayerMotionBlur`, `SetPlayerCheckpointStyle`, `SetPlayerRaceCheckpointStyle` |
 | Sky | `SetPlayerSkyFeature`, `SetSkyFeatureForAll`, `IsPlayerSkyFeatureOn` |
+| No-grass zones | `CreateNoGrassZone`, `DestroyNoGrassZone` (no plants in a sphere, for example under a platform of objects) |
 | Extra weathers | `CreateExtraWeather`, `DestroyExtraWeather`, `SetExtraWeatherRgb`, `SetExtraWeatherRgba`, `SetExtraWeatherFloat`, `SetExtraWeatherInt`, `SetExtraWeatherFlags`, `SetExtraWeatherWindyness`; show one with `player.SetExtraWeather(id)` |
 | HUD | `SetPlayerHudComponents`, `SetPlayerHudComponentsColour`, `ShowAllPlayerHudComponents` |
 | Player abilities | `SetPlayerFireProof`, `SetPlayerInfiniteSprint`, `SetPlayerAircraftHeightLimit`, `SetPlayerJetpackHeightLimit`, `GetPlayerAircraftHeightLimit`, `GetPlayerJetpackHeightLimit`, `SetPlayerKnockedOffBikeState`, `SetPlayerActionAllowed`, `SetPlayerNoReload`, `SetPlayerSwitchReload`, `SetPlayerPedAnims`, `SetPlayerPauseMenuAllowed` |

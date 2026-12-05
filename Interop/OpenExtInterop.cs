@@ -206,6 +206,14 @@ internal static unsafe partial class OpenExtInterop
 
     [LibraryImport(Library)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    internal static partial int OpenExt_CreateNoGrassZone(float x, float y, float z, float radius, int procObjects);
+
+    [LibraryImport(Library)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    internal static partial int OpenExt_DestroyNoGrassZone(int zoneId);
+
+    [LibraryImport(Library)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     internal static partial int OpenExt_CreateExtraWeather(int weatherType, float windyness);
 
     [LibraryImport(Library)]

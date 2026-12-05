@@ -1,3 +1,4 @@
+using System.Numerics;
 using OpenRP.OpenMp.OpenExtensions.Interop;
 using SampSharp.Entities.SAMP;
 
@@ -16,6 +17,13 @@ public sealed partial class OpenExtensionsService
     /// <inheritdoc />
     public bool IsPlayerSkyFeatureOn(Player player, SkyFeature feature) =>
         OpenExtInterop.OpenExt_IsSkyFeatureOn(GetPlayerId(player), ThrowIfUndefined(feature)) != 0;
+
+    /// <inheritdoc />
+    public int? CreateNoGrassZone(Vector3 position, float radius, bool procObjects = true) =>
+        NullIfNegative(OpenExtInterop.OpenExt_CreateNoGrassZone(position.X, position.Y, position.Z, radius, ToInt(procObjects)));
+
+    /// <inheritdoc />
+    public bool DestroyNoGrassZone(int zoneId) => OpenExtInterop.OpenExt_DestroyNoGrassZone(zoneId) != 0;
 
     /// <inheritdoc />
     public int? CreateExtraWeather(WeatherType weatherType, float windyness)
