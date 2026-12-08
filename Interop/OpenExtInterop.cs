@@ -214,6 +214,10 @@ internal static unsafe partial class OpenExtInterop
 
     [LibraryImport(Library)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    internal static partial int OpenExt_InterpolatePlayerWeather(int playerId, int weather, int durationMs);
+
+    [LibraryImport(Library)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     internal static partial int OpenExt_CreateExtraWeather(int weatherType, float windyness);
 
     [LibraryImport(Library)]

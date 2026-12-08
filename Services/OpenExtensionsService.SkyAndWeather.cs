@@ -26,6 +26,13 @@ public sealed partial class OpenExtensionsService
     public bool DestroyNoGrassZone(int zoneId) => OpenExtInterop.OpenExt_DestroyNoGrassZone(zoneId) != 0;
 
     /// <inheritdoc />
+    public bool InterpolatePlayerWeather(Player player, int weather, TimeSpan duration)
+    {
+        int durationMilliseconds = (int)Math.Clamp(duration.TotalMilliseconds, int.MinValue, int.MaxValue);
+        return OpenExtInterop.OpenExt_InterpolatePlayerWeather(GetPlayerId(player), weather, durationMilliseconds) != 0;
+    }
+
+    /// <inheritdoc />
     public int? CreateExtraWeather(WeatherType weatherType, float windyness)
     {
         int extraWeatherId = OpenExtInterop.OpenExt_CreateExtraWeather(ThrowIfUndefined(weatherType), windyness);

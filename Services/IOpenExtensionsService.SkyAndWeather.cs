@@ -30,6 +30,15 @@ public partial interface IOpenExtensionsService
     bool DestroyNoGrassZone(int zoneId);
 
     /// <summary>
+    /// Sets the player's weather like <c>player.Weather</c>, but it changes gradually over
+    /// <paramref name="duration"/> (up to an hour; zero changes it at once), also while their clock is off, where
+    /// setting the weather changes it at once. Works with extra weathers too. <c>player.Weather</c> gives the new
+    /// weather right away. Returns true when the player's plugin blends it; false when the change is instant (no
+    /// plugin, or a zero duration) or a value is out of range (weather 0 to 255).
+    /// </summary>
+    bool InterpolatePlayerWeather(Player player, int weather, TimeSpan duration);
+
+    /// <summary>
     /// Creates an extra weather, a copy of weather 0 until values are set. Returns its id (0 to 31), or <c>null</c>
     /// when all are in use. Players see it as weather <see cref="OpenExtensionsConstants.GetExtraWeatherWeatherId"/>.
     /// <paramref name="weatherType"/> gives it rain, fog, clouds or a sandstorm (<see cref="WeatherType"/>).

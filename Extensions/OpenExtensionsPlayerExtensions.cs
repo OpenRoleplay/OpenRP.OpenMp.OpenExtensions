@@ -12,6 +12,14 @@ public static class OpenExtensionsPlayerExtensions
         player.Weather = OpenExtensionsConstants.GetExtraWeatherWeatherId(extraWeatherId);
     }
 
+    /// <summary>Blends the player's weather into an extra weather over <paramref name="duration"/>.</summary>
+    public static bool InterpolatePlayerExtraWeather(this IOpenExtensionsService openExtensions, Player player,
+        int extraWeatherId, TimeSpan duration)
+    {
+        ArgumentNullException.ThrowIfNull(openExtensions);
+        return openExtensions.InterpolatePlayerWeather(player, OpenExtensionsConstants.GetExtraWeatherWeatherId(extraWeatherId), duration);
+    }
+
     /// <summary>Gives the player one of GTA San Andreas' weapons through the component, which tracks custom weapons.</summary>
     public static bool GivePlayerWeapon(this IOpenExtensionsService openExtensions, Player player, Weapon weapon, int ammo)
     {
